@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nigeria Tax Calculator 2026</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+  <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md">
+    <h1 class="text-3xl font-bold mb-6 text-center text-blue-600">Nigeria Tax Calculator 2026</h1>
+    
+    <label class="block mb-2 font-semibold" for="income">Enter your annual income (₦):</label>
+    <input type="number" id="income" placeholder="₦0"
+           class="w-full p-3 border border-gray-300 rounded-lg mb-6 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+
+    <button onclick="calculateTax()"
+            class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors mb-6">
+      Calculate Tax
+    </button>
+
+    <div id="result" class="text-center text-lg font-semibold text-gray-700"></div>
+
+    <p class="mt-6 text-sm text-gray-500 text-center">
+      Estimate your tax before tax season. Understand your take-home pay and plan your finances better!
+    </p>
+  </div>
+
+<script>
+function calculateTax() {
+  const income = Number(document.getElementById("income").value);
+  if (!income || income < 0) {
+    document.getElementById("result").innerText = "Please enter a valid income!";
+    return;
+  }
+
+  let remaining = income;
+  let tax = 0;
+
+  const brackets = [
+    [800000, 0.00],
+    [2200000, 0.15],
+    [9000000, 0.18],
+    [13000000, 0.21],
+    [25000000, 0.23],
+    [Infinity, 0.25]
+  ];
+
+  for (let [limit, rate] of brackets) {
+    if (remaining <= 0) break;
+    let taxable = Math.min(limit, remaining);
+    tax += taxable * rate;
+    remaining -= taxable;
+  }
+
+  const net = income - tax;
+
+  document.getElementById("result").innerText =
+    `💰 Tax Payable: ₦${tax.toLocaleString()} | 🏦 Net Income: ₦${net.toLocaleString()}`;
+}
+</script>
+</body>
+</html>
